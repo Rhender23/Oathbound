@@ -93,7 +93,44 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
-
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<style>html,body{background:#000;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#ob-fs{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99;background:rgba(20,12,8,.94);color:#e8d9b5;border:1px solid #b8893c;border-radius:12px;padding:10px 14px;font:15px -apple-system,sans-serif;display:none;max-width:88vw;text-align:center}#ob-fs b{color:#f0c060}</style>
+<script>
+(function(){
+  var touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  if (!touch) return;
+  var vp = document.querySelector('meta[name=viewport]');
+  var vc = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+  if (vp) vp.setAttribute('content', vc); else document.write('<meta name="viewport" content="' + vc + '">');
+  var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: standalone)').matches;
+  function goFull(){
+    if (standalone || document.fullscreenElement || document.webkitFullscreenElement) return;
+    var el = document.documentElement;
+    try {
+      var p = el.requestFullscreen ? el.requestFullscreen({navigationUI: 'hide'}) : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
+      if (p && p.catch) p.catch(function(){});
+    } catch (e) {}
+    try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){}); } catch (e) {}
+  }
+  window.addEventListener('touchend', goFull, {passive: true});
+  var iphone = /iPhone|iPod/.test(navigator.userAgent);
+  if (iphone && !standalone) {
+    window.addEventListener('load', function(){
+      var seen = false;
+      try { seen = localStorage.getItem('ob_fs_tip') === '1'; } catch (e) {}
+      if (seen) return;
+      var d = document.createElement('div'); d.id = 'ob-fs';
+      d.innerHTML = 'For full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open Oathbound from there. <b>✕</b>';
+      d.onclick = function(){ d.style.display = 'none'; try { localStorage.setItem('ob_fs_tip', '1'); } catch (e) {} };
+      document.body.appendChild(d); d.style.display = 'block';
+      setTimeout(function(){ d.style.display = 'none'; }, 12000);
+    });
+  }
+})();
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -112,7 +149,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":75991792,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":76002068,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
