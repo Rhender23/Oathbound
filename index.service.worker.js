@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796260056|15384696';
+const CACHE_VERSION = '1796262319|15646165';
 /** @type {string} */
 const CACHE_PREFIX = 'Oathbound-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
